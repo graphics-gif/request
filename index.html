@@ -14,8 +14,21 @@
 <iframe id="app" credentialless title="VAYUDOOT Artwork Request"></iframe>
 <script>
   const APP = 'https://script.google.com/macros/s/AKfycbyOOsl5L_QNoN_AZ6-Z5o986nLy8UkOQawnUbBDnSzfxgxkqX0jUMpgerGgFD5d9R-z/exec';
-  // ส่ง ?t= (ลิงก์ติดตามงาน) และ ?theme= ต่อเข้าไปในระบบ
-  document.getElementById('app').src = APP + location.search;
+  // จำผู้สั่งงานไว้ในเครื่อง (t = ลิงก์จากอีเมล, m = ที่จำไว้ ซึ่งยังเปิดหน้าฟอร์มตามปกติ)
+  const store = {
+    get: () => { try { return localStorage.getItem('myToken') || ''; } catch (e) { return ''; } },
+    set: v => { try { v ? localStorage.setItem('myToken', v) : localStorage.removeItem('myToken'); } catch (e) {} }
+  };
+  addEventListener('message', e => {
+    const v = e.data && e.data.myToken;
+    if (/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) && typeof v === 'string' && /^[\w-]{0,64}$/.test(v)) store.set(v);
+  });
+  const params = new URLSearchParams(location.search);
+  params.delete('m');
+  if (params.get('t')) store.set(params.get('t'));
+  else if (store.get()) params.set('m', store.get());
+  const query = params.toString();
+  document.getElementById('app').src = APP + (query ? '?' + query : '');
 </script>
 </body>
 </html>
