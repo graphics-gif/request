@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VAYUDOOT Artwork Request | สั่งงานกราฟิก</title>
+<style>
+  html,body{margin:0;height:100%;background:#fff}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<!-- credentialless: ไม่ส่งบัญชี Google ของเครื่องเข้าไป จึงไม่ชนกันเมื่อล็อกอินหลายบัญชี -->
+<iframe id="app" credentialless title="VAYUDOOT Artwork Request"></iframe>
+<script>
+  const APP = 'https://script.google.com/macros/s/AKfycbyOOsl5L_QNoN_AZ6-Z5o986nLy8UkOQawnUbBDnSzfxgxkqX0jUMpgerGgFD5d9R-z/exec';
+  // ส่ง ?t= (ลิงก์ติดตามงาน) และ ?theme= ต่อเข้าไปในระบบ
+  document.getElementById('app').src = APP + location.search;
+</script>
+</body>
+</html>
